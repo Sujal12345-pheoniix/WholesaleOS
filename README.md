@@ -33,6 +33,8 @@ which explains what is missing.
 
 - Sign in and sign out (email and password), with one generic message for any failure.
 - Every route except `/login` and `/auth/*` requires a session. Checked in the proxy and again in the layout.
+- Products: create, edit, archive; manage variants (the unit quotations price).
+- Suppliers: create, edit, archive; manage contacts with one primary per supplier.
 - Settings page: edit your own display name. Role and email are read-only.
 - Dashboard: real record counts for your own products, suppliers and quotations.
 - Responsive shell: desktop sidebar, mobile drawer, grouped navigation.
@@ -40,7 +42,7 @@ which explains what is missing.
 
 ## What is placeholder
 
-Routes `/products`, `/suppliers`, `/quotations`, `/comparisons`, `/market-visits`, `/purchases`,
+Routes `/quotations`, `/comparisons`, `/market-visits`, `/purchases`,
 `/inventory`, `/sales`, `/customers`, `/expenses` and `/reports` are labelled **Development
 placeholder** and offer no actions. They will be built in the milestones listed in CLAUDE.md section 11.
 
