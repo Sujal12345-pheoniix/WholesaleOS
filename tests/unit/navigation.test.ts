@@ -8,6 +8,7 @@ const REQUIRED_ROUTES = [
   "/quotations",
   "/comparisons",
   "/market-visits",
+  "/price-lists",
   "/purchases",
   "/inventory",
   "/sales",

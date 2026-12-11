@@ -21,6 +21,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
     items: [
       { label: "Products", href: "/products", short: "PR" },
       { label: "Suppliers", href: "/suppliers", short: "SU" },
+      { label: "Price lists", href: "/price-lists", short: "PL" },
       { label: "Quotations", href: "/quotations", short: "QT" },
       { label: "Comparisons", href: "/comparisons", short: "CM" },
       { label: "Market visits", href: "/market-visits", short: "MV" },
