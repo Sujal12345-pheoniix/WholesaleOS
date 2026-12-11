@@ -40,11 +40,12 @@ which explains what is missing.
 - Responsive shell: desktop sidebar, mobile drawer, grouped navigation.
 - Database: ten tables with RLS, ownership enforcement, price-history guards, audit trail, private invoice bucket.
 
-## What is placeholder
+## What is not built yet
 
-Routes `/quotations`, `/comparisons`, `/market-visits`, `/purchases`,
-`/inventory`, `/sales`, `/customers`, `/expenses` and `/reports` are labelled **Development
-placeholder** and offer no actions. They will be built in the milestones listed in CLAUDE.md section 11.
+Every module in the navigation is built: products, suppliers, quotations, comparisons, market visits,
+purchases, inventory, customers, sales, expenses and reports. Still to do: offline capture (IndexedDB and
+the PWA shell), AI and external market intelligence (CLAUDE.md section 11, priority 8), category management,
+supplier addresses, and archiving customers.
 
 ## Scripts
 

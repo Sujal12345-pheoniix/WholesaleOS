@@ -6,6 +6,11 @@ export type DbErrorLike = { code?: string; message?: string } | null | undefined
 
 export function userMessageForDbError(error: DbErrorLike): string {
   switch (error?.code) {
+    // P0001 is raised only by our own business-rule triggers and functions, with a message written for users.
+    case "P0001":
+      return error.message || "That change is not allowed.";
+    case "P0002":
+      return "The record was not found. It may have been removed.";
     case "23505":
       return "A record with the same name or code already exists.";
     case "23503":
