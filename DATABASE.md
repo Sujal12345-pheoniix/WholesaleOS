@@ -4,14 +4,20 @@ PostgreSQL on Supabase. Migrations live in `supabase/migrations/` and are applie
 
 ## Migrations
 
-| File                                 | Adds                                                                             |
-| ------------------------------------ | -------------------------------------------------------------------------------- |
-| `0001_core_business.sql`             | `profiles`, `user_role` enum, `updated_at` trigger, sign-up profile trigger, RLS |
-| `0002_catalog.sql`                   | `categories`, `products`, `product_variants` with ownership, constraints, RLS    |
-| `0003_supplier_crm.sql`              | `suppliers`, `supplier_contacts`, `supplier_addresses` with RLS                  |
-| `0004_quotations.sql`                | `quotations`, `quotation_items`, lifecycle triggers, RLS                         |
-| `0005_audit_log.sql`                 | `audit_log` and the audit trigger on eight business tables                       |
-| `0006_storage_supplier_invoices.sql` | Private `supplier-invoices` bucket and owner-folder policies                     |
+| File                                 | Adds                                                                                                                                             |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `0001_core_business.sql`             | `profiles`, `user_role` enum, `updated_at` trigger, sign-up profile trigger, RLS                                                                 |
+| `0002_catalog.sql`                   | `categories`, `products`, `product_variants` with ownership, constraints, RLS                                                                    |
+| `0003_supplier_crm.sql`              | `suppliers`, `supplier_contacts`, `supplier_addresses` with RLS                                                                                  |
+| `0004_quotations.sql`                | `quotations`, `quotation_items`, lifecycle triggers, RLS                                                                                         |
+| `0005_audit_log.sql`                 | `audit_log` and the audit trigger on eight business tables                                                                                       |
+| `0006_storage_supplier_invoices.sql` | Private `supplier-invoices` bucket and owner-folder policies                                                                                     |
+| `0007_profiles_role_guard.sql`       | Role-safe profile policy; `current_user_role()`; grants limited to `authenticated`                                                               |
+| `0008_quotation_attachments.sql`     | `quotation_attachments`: files stored under the owner's folder, RLS                                                                              |
+| `0009_market_visits.sql`             | `market_visits` and `market_visit_observations` with RLS                                                                                         |
+| `0010_purchasing_inventory.sql`      | Purchase orders and lines; goods receipts; `stock_movements` ledger; `receive_goods` and `adjust_stock` functions; stock and order balance views |
+| `0011_sales_payments_expenses.sql`   | Customers, sales orders, `confirm_sale` / `cancel_sale`, returns, payments, expenses, financial views, `profit_summary`                          |
+| `0012_audit_new_tables.sql`          | Audit trigger on every business table added after `0005`                                                                                         |
 
 ### Rules for migrations
 
@@ -62,8 +68,25 @@ policies allow.
 | `quotations`         | Supplier required; status in `draft`, `received`, `accepted`, `rejected`, `expired`; INR only; valid-until on or after quoted-on                                                  |
 | `quotation_items`    | One line per variant per quotation; quoted price >= 0; negotiated price >= 0 when present; MOQ > 0; GST 0–100; freight >= 0; warranty 0–120 months; description snapshot required |
 | `audit_log`          | Append-only; written by a SECURITY DEFINER trigger; readable by the owner only                                                                                                    |
+| `purchase_orders`    | Status `draft`, `placed`, `received_partial`, `received`, `cancelled`; lines locked once placed; only drafts deletable; status set by placing, cancelling and receiving only      |
+| `goods_receipts`     | Written only by `receive_goods`; each line capped at the quantity still due; unit cost copied from the order line                                                                 |
+| `stock_movements`    | Ledger: `receipt`, `sale`, `sale_return`, `adjustment`; signs enforced per type; stock may never go negative; rows can never be updated or deleted                                |
+| `customers`          | Name required; unique name per owner; phone and GSTIN formats checked                                                                                                             |
+| `sales_orders`       | Status `draft`, `confirmed`, `cancelled`; lines locked once confirmed; only `confirm_sale` can confirm a sale                                                                     |
+| `sales_returns`      | Written only by `record_sales_return`; each line capped at the quantity still returnable; prices and cost copied from the sale                                                    |
+| `payments`           | Append-only; received against a confirmed sale or paid against a placed order; never more than the outstanding balance                                                            |
+| `expenses`           | Amount > 0; category and description required; editable (changes are audited)                                                                                                     |
+| `market_visits`      | Visit date and market required; observations link to a product and seller optionally                                                                                              |
 
 Money columns are `NUMERIC(14,2)`. Quantities are `NUMERIC(14,3)`. GST rates are `NUMERIC(5,2)`.
+
+### Financial rules enforced in the database
+
+- **Stock moves only through functions.** Receipts, sales, returns and adjustments are written by `receive_goods`, `confirm_sale`, `record_sales_return` and `adjust_stock`. Application roles cannot insert into `stock_movements` directly.
+- **Cost is recorded when stock leaves.** `confirm_sale` values each line at the moving-average cost and stores it on the line. Returns reverse at that same cost, so profit always uses the cost actually sold.
+- **Rounding is explicit.** A line's taxable value is rounded to the paisa, then GST is rounded to the paisa. The same rule is used in the views, the ledger and the reports.
+- **Payments cannot exceed the balance.** The parent order is locked while the balance is checked. Payments are permanent; a correction is a new entry.
+- **Business errors are readable.** Rules raise SQLSTATE `P0001` with a message written for the user; the app shows these messages, and hides every other database error.
 
 ## Quotation history rules
 

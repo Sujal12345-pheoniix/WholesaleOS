@@ -33,16 +33,19 @@ which explains what is missing.
 
 - Sign in and sign out (email and password), with one generic message for any failure.
 - Every route except `/login` and `/auth/*` requires a session. Checked in the proxy and again in the layout.
+- Products: create, edit, archive; manage variants (the unit quotations price).
+- Suppliers: create, edit, archive; manage contacts with one primary per supplier.
 - Settings page: edit your own display name. Role and email are read-only.
 - Dashboard: real record counts for your own products, suppliers and quotations.
 - Responsive shell: desktop sidebar, mobile drawer, grouped navigation.
 - Database: ten tables with RLS, ownership enforcement, price-history guards, audit trail, private invoice bucket.
 
-## What is placeholder
+## What is not built yet
 
-Routes `/products`, `/suppliers`, `/quotations`, `/comparisons`, `/market-visits`, `/purchases`,
-`/inventory`, `/sales`, `/customers`, `/expenses` and `/reports` are labelled **Development
-placeholder** and offer no actions. They will be built in the milestones listed in CLAUDE.md section 11.
+Every module in the navigation is built: products, suppliers, quotations, comparisons, market visits,
+purchases, inventory, customers, sales, expenses and reports. Still to do: offline capture (IndexedDB and
+the PWA shell), AI and external market intelligence (CLAUDE.md section 11, priority 8), category management,
+supplier addresses, and archiving customers.
 
 ## Scripts
 

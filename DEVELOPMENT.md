@@ -86,7 +86,11 @@ schema. Do not relax the assertion.
 7. Update the navigation only if the route changes.
 8. Update DATABASE.md.
 
-## Deployment preparation
+## Deployment
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for environments, migrations, backups and the release checklist.
+
+## Deployment preparation (historical checklist)
 
 Not deployed yet. Before the first deploy:
 

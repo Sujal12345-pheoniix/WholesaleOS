@@ -1,0 +1,39 @@
+name: Migrate database
+
+# Manual only. Applies pending supabase/migrations to a hosted project.
+# Run it from the Actions tab after the target environment is approved.
+# Requires the repository secret SUPABASE_DB_URL for that environment
+# (the session pooler URL, which the Supabase dashboard lists under Connect).
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type APPLY to confirm"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  migrate:
+    if: ${{ inputs.confirm == 'APPLY' }}
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Validate migration files
+        run: npm run db:check
+      - name: Dry run
+        run: npx supabase db push --dry-run --db-url "$SUPABASE_DB_URL"
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      - name: Apply migrations
+        run: npx supabase db push --yes --db-url "$SUPABASE_DB_URL"
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
