@@ -23,9 +23,15 @@ Rules:
 | -------------------------------------- | ---------------------------- | ------------------------------ |
 | `NEXT_PUBLIC_SUPABASE_URL`             | Hosting environment settings | Yes (public)                   |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Hosting environment settings | Yes (public, protected by RLS) |
+| `CLOUDINARY_CLOUD_NAME`                | Hosting environment settings | No (server only)               |
+| `CLOUDINARY_API_KEY`                   | Hosting environment settings | No (server only)               |
+| `CLOUDINARY_API_SECRET`                | Hosting environment settings | No (server only, secret)       |
+| `ANTHROPIC_API_KEY`                    | Hosting environment settings | No (server only, secret)       |
+| `ANTHROPIC_MODEL`                      | Hosting environment settings | No (optional, has a default)   |
 
-The application needs **no server secret**. The service-role key and the database URL are never set on the
-hosting platform. The database URL is used only by the migration workflow, from a GitHub secret.
+The Cloudinary and Anthropic values power price-list uploads and reading. Without them, those screens explain
+what is missing and the rest of the app still works. The service-role key and the database URL are never set on
+the hosting platform. The database URL is used only by the migration workflow, from a GitHub secret.
 
 ## Hosting platform
 

@@ -4,20 +4,21 @@ PostgreSQL on Supabase. Migrations live in `supabase/migrations/` and are applie
 
 ## Migrations
 
-| File                                 | Adds                                                                                                                                             |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `0001_core_business.sql`             | `profiles`, `user_role` enum, `updated_at` trigger, sign-up profile trigger, RLS                                                                 |
-| `0002_catalog.sql`                   | `categories`, `products`, `product_variants` with ownership, constraints, RLS                                                                    |
-| `0003_supplier_crm.sql`              | `suppliers`, `supplier_contacts`, `supplier_addresses` with RLS                                                                                  |
-| `0004_quotations.sql`                | `quotations`, `quotation_items`, lifecycle triggers, RLS                                                                                         |
-| `0005_audit_log.sql`                 | `audit_log` and the audit trigger on eight business tables                                                                                       |
-| `0006_storage_supplier_invoices.sql` | Private `supplier-invoices` bucket and owner-folder policies                                                                                     |
-| `0007_profiles_role_guard.sql`       | Role-safe profile policy; `current_user_role()`; grants limited to `authenticated`                                                               |
-| `0008_quotation_attachments.sql`     | `quotation_attachments`: files stored under the owner's folder, RLS                                                                              |
-| `0009_market_visits.sql`             | `market_visits` and `market_visit_observations` with RLS                                                                                         |
-| `0010_purchasing_inventory.sql`      | Purchase orders and lines; goods receipts; `stock_movements` ledger; `receive_goods` and `adjust_stock` functions; stock and order balance views |
-| `0011_sales_payments_expenses.sql`   | Customers, sales orders, `confirm_sale` / `cancel_sale`, returns, payments, expenses, financial views, `profit_summary`                          |
-| `0012_audit_new_tables.sql`          | Audit trigger on every business table added after `0005`                                                                                         |
+| File                                 | Adds                                                                                                                                                             |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `0001_core_business.sql`             | `profiles`, `user_role` enum, `updated_at` trigger, sign-up profile trigger, RLS                                                                                 |
+| `0002_catalog.sql`                   | `categories`, `products`, `product_variants` with ownership, constraints, RLS                                                                                    |
+| `0003_supplier_crm.sql`              | `suppliers`, `supplier_contacts`, `supplier_addresses` with RLS                                                                                                  |
+| `0004_quotations.sql`                | `quotations`, `quotation_items`, lifecycle triggers, RLS                                                                                                         |
+| `0005_audit_log.sql`                 | `audit_log` and the audit trigger on eight business tables                                                                                                       |
+| `0006_storage_supplier_invoices.sql` | Private `supplier-invoices` bucket and owner-folder policies                                                                                                     |
+| `0007_profiles_role_guard.sql`       | Role-safe profile policy; `current_user_role()`; grants limited to `authenticated`                                                                               |
+| `0008_quotation_attachments.sql`     | `quotation_attachments`: files stored under the owner's folder, RLS                                                                                              |
+| `0009_market_visits.sql`             | `market_visits` and `market_visit_observations` with RLS                                                                                                         |
+| `0010_purchasing_inventory.sql`      | Purchase orders and lines; goods receipts; `stock_movements` ledger; `receive_goods` and `adjust_stock` functions; stock and order balance views                 |
+| `0011_sales_payments_expenses.sql`   | Customers, sales orders, `confirm_sale` / `cancel_sale`, returns, payments, expenses, financial views, `profit_summary`                                          |
+| `0013_price_list_documents.sql`      | `source_documents` (dealer lists and own product lists, private Cloudinary files) and `extracted_lines` (lines read from a file, saved after review); RLS, audit |
+| `0012_audit_new_tables.sql`          | Audit trigger on every business table added after `0005`                                                                                                         |
 
 ### Rules for migrations
 
