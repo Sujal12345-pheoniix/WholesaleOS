@@ -10,9 +10,15 @@ import { FormField } from "@/components/forms/form-field";
 import { uploadPriceList } from "@/lib/documents/actions";
 import type { SelectOption } from "@/lib/options";
 
-export function PriceListUploadForm({ suppliers }: { suppliers: SelectOption[] }) {
+export function PriceListUploadForm({
+  suppliers,
+  defaultKind = "dealer_quote",
+}: {
+  suppliers: SelectOption[];
+  defaultKind?: "dealer_quote" | "own_catalog";
+}) {
   const router = useRouter();
-  const [kind, setKind] = useState<"dealer_quote" | "own_catalog">("dealer_quote");
+  const [kind, setKind] = useState<"dealer_quote" | "own_catalog">(defaultKind);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
