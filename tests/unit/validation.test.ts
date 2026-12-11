@@ -30,6 +30,21 @@ describe("public Supabase config", () => {
     ).toEqual({ url: "https://abc.supabase.co", anonKey: "anon" });
   });
 
+  it("accepts the publishable key name and the legacy anon name", () => {
+    expect(
+      parseSupabaseConfig({
+        NEXT_PUBLIC_SUPABASE_URL: "https://a.co",
+        NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_x",
+      })?.anonKey,
+    ).toBe("sb_publishable_x");
+    expect(
+      parseSupabaseConfig({
+        NEXT_PUBLIC_SUPABASE_URL: "https://a.co",
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: "legacy",
+      })?.anonKey,
+    ).toBe("legacy");
+  });
+
   it("returns null for missing, blank or malformed values", () => {
     expect(parseSupabaseConfig({})).toBeNull();
     expect(

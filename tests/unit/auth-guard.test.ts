@@ -11,7 +11,7 @@ import { updateSession, isPublicPath } from "@/lib/supabase/proxy";
 
 const CONFIGURED_ENV = {
   NEXT_PUBLIC_SUPABASE_URL: "https://project.supabase.co",
-  NEXT_PUBLIC_SUPABASE_ANON_KEY: "anon-test-key",
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "publishable-test-key",
 };
 
 function request(path: string): NextRequest {
@@ -57,7 +57,7 @@ describe("route guard (proxy)", () => {
   });
 
   it("fails closed to the login page when Supabase is not configured", async () => {
-    setEnv({ NEXT_PUBLIC_SUPABASE_URL: undefined, NEXT_PUBLIC_SUPABASE_ANON_KEY: undefined });
+    setEnv({ NEXT_PUBLIC_SUPABASE_URL: undefined, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: undefined });
     const response = await updateSession(request("/dashboard"));
     const location = new URL(response.headers.get("location") ?? "");
     expect(location.pathname).toBe("/login");

@@ -17,7 +17,7 @@ Edit `.env.local`:
 
 ```
 NEXT_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon key>
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<publishable key>
 ```
 
 Then:
@@ -92,7 +92,7 @@ Not deployed yet. Before the first deploy:
 
 1. Create a separate Supabase project for production. Never reuse the development project.
    In its Authentication settings, turn off "Allow new users to sign up". The local `config.toml` setting does not apply to hosted projects.
-2. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in the host's environment settings.
+2. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in the host's environment settings.
 3. Add the production domain and `http://localhost:3000` (for local work) under Authentication > URL configuration, including `/auth/callback`.
 4. Apply migrations to the production project with `npm run db:push`. Check `npx supabase migration list` first.
 5. Create the owner user in the production dashboard.
@@ -109,3 +109,13 @@ Nothing is deployed, and no hosting account has been created.
 | Sign-in fails for a correct password | The user is not auto-confirmed. Confirm in the dashboard                                                                |
 | Empty lists after sign-in            | RLS shows only rows whose `owner_id` is you. Create data as the signed-in user                                          |
 | `db:check` fails                     | A migration was renamed or inserted out of order. Restore the original name                                             |
+
+## Applying migrations to a hosted project (what was done for the first apply)
+
+- Dry run first: `npx supabase db push --dry-run --db-url "<url>"`.
+- The direct host (`db.<ref>.supabase.co`) can be IPv6-only. If it does not resolve, use the
+  session pooler for the project's region instead (`aws-0-<region>.pooler.supabase.com`, user `postgres.<ref>`).
+- Apply with `--yes` only after reviewing the dry run. The CLI asks for explicit consent otherwise.
+- Keep the database URL out of git. `.env` and `.env.local` are both ignored; prefer `.env.local`.
+- The first apply went to the `ap-northeast-2` pooler and recorded migrations 0001 to 0007 in
+  `supabase_migrations`. `migration list` then shows every file as applied.
